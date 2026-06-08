@@ -1,0 +1,29 @@
+{
+  "name": "web-teknolojileri-ogrenme-platformu",
+  "version": "1.0.0",
+  "description": "JavaScript, Bootstrap, jQuery ve XML Konu Tekrarları ve Test Platformu",
+  "main": "index.html",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "education",
+    "javascript",
+    "bootstrap",
+    "jquery",
+    "xml",
+    "learning",
+    "quiz"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

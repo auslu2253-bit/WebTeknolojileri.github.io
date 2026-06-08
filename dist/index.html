@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web Teknolojileri Öğrenme ve Test Platformu - JavaScript, Bootstrap, jQuery ve XML konularında konu tekrarları, testler ve başarı sistemi.">
+  <title>Web Teknolojileri Öğrenme ve Test Platformu</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Prism.js Okaidia (Koyu) Tema CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet">
+  <!-- Özel Stil Dosyamız -->
+  <script type="module" crossorigin src="/assets/index-NUiR8dMk.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Btg3WHTg.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- ==========================================
+         SIDEBAR (SOL MENÜ)
+         ========================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>Web Öğrenim</span>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="sidebar-menu-item active" data-page="dashboard">
+          <a href="#dashboard">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item" data-page="konular">
+          <a href="#konular">
+            <i class="bi bi-book-half"></i>
+            <span>Konu Tekrarları</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item" data-page="testler">
+          <a href="#testler">
+            <i class="bi bi-check2-circle"></i>
+            <span>Testler</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item" data-page="basarilar">
+          <a href="#basarilar">
+            <i class="bi bi-trophy-fill"></i>
+            <span>Başarılar / Rozetler</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <div class="progress-container-sidebar">
+          <div class="d-flex justify-content-between mb-1">
+            <span>Genel İlerleme</span>
+            <span id="sidebar-progress-text">0%</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="sidebar-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         ANA İÇERİK BÖLÜMÜ
+         ========================================== -->
+    <main class="main-content">
+      
+      <!-- Üst Navigasyon Barı -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle" aria-label="Menüyü Aç/Kapat">
+            <i class="bi bi-list"></i>
+          </button>
+          <!-- Dinamik Sayfa Başlığı -->
+          <h1 class="h4 mb-0 fw-bold d-none d-sm-block" id="page-title">Giriş Paneli</h1>
+        </div>
+        
+        <div class="topbar-right">
+          <!-- Hızlı Arama Butonu (Konu Arama) -->
+          <div class="search-box d-none d-md-block" style="min-width: 200px;">
+            <i class="bi bi-search"></i>
+            <input type="text" id="topbar-search" placeholder="Konu ara...">
+          </div>
+          
+          <!-- Tema Değiştirici -->
+          <button class="theme-toggle-btn" id="theme-toggle" aria-label="Temayı Değiştir">
+            <i class="bi bi-sun-fill" id="theme-icon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dinamik Sayfalar -->
+      <div class="content-body">
+
+        <!-- ==========================================
+             SAYFA 1: DASHBOARD
+             ========================================== -->
+        <div id="dashboard" class="page-container active-page">
+          <div class="stats-grid">
+            <div class="glass-panel stat-card">
+              <div class="stat-info">
+                <h3 id="stat-completed-count">0/46</h3>
+                <p>Tamamlanan Konu</p>
+              </div>
+              <div class="stat-icon bg-purple">
+                <i class="bi bi-book"></i>
+              </div>
+            </div>
+            
+            <div class="glass-panel stat-card">
+              <div class="stat-info">
+                <h3 id="stat-quiz-count">0</h3>
+                <p>Çözülen Test</p>
+              </div>
+              <div class="stat-icon bg-blue">
+                <i class="bi bi-journal-check"></i>
+              </div>
+            </div>
+            
+            <div class="glass-panel stat-card">
+              <div class="stat-info">
+                <h3 id="stat-success-rate">0%</h3>
+                <p>Başarı Oranı</p>
+              </div>
+              <div class="stat-icon bg-green">
+                <i class="bi bi-graph-up-arrow"></i>
+              </div>
+            </div>
+
+            <div class="glass-panel stat-card">
+              <div class="stat-info">
+                <h3 id="stat-badge-count">0</h3>
+                <p>Kazanılan Rozet</p>
+              </div>
+              <div class="stat-icon bg-orange">
+                <i class="bi bi-trophy"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-sections-grid">
+            <!-- Sol Sütun: Grafik ve Test Geçmişi -->
+            <div class="d-flex flex-column gap-4">
+              <div class="glass-panel p-4">
+                <h3 class="h5 fw-bold mb-4 d-flex align-items-center gap-2">
+                  <i class="bi bi-bar-chart-line-fill text-primary"></i> Performans Analizi
+                </h3>
+                <div style="position: relative; height: 260px; width: 100%;">
+                  <canvas id="performanceChart"></canvas>
+                </div>
+              </div>
+
+              <div class="glass-panel p-4">
+                <h3 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                  <i class="bi bi-clock-history text-success"></i> Son Çözülen Testler
+                </h3>
+                <div class="table-responsive">
+                  <table class="table mb-0 text-center" style="vertical-align: middle;">
+                    <thead>
+                      <tr>
+                        <th>Tarih</th>
+                        <th>Doğru</th>
+                        <th>Yanlış</th>
+                        <th>Süre</th>
+                        <th>Puan</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recent-tests-tbody">
+                      <tr>
+                        <td colspan="5" class="text-muted py-4">Henüz çözülmüş bir test bulunmuyor.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sağ Sütun: Rozetler ve Hızlı Erişim -->
+            <div class="d-flex flex-column gap-4">
+              <div class="glass-panel p-4">
+                <h3 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                  <i class="bi bi-award text-warning"></i> Son Rozetler
+                </h3>
+                <div class="d-flex flex-column gap-3" id="dashboard-badges-list">
+                  <p class="text-muted text-center py-4">Henüz kazanılan rozet yok. Konuları çalışarak ve testleri çözerek rozet kazanabilirsiniz!</p>
+                </div>
+              </div>
+
+              <div class="glass-panel p-4">
+                <h3 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                  <i class="bi bi-star text-orange"></i> Favori Konularım
+                </h3>
+                <div class="list-group list-group-flush" id="dashboard-favorites-list">
+                  <p class="text-muted text-center py-3">Henüz favori konu eklenmemiş.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SAYFA 2: KONU TEKRARLARI
+             ========================================== -->
+        <div id="konular" class="page-container">
+          
+          <!-- Filtreler ve Arama Alanı -->
+          <div id="topics-main-view">
+            <div class="filters-bar">
+              <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" id="topics-search-input" placeholder="Konu başlıkları, özetler veya kod örneklerinde ara...">
+              </div>
+              
+              <div class="filter-btn-group">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+                <button class="filter-btn" data-filter="Bootstrap">Bootstrap</button>
+                <button class="filter-btn" data-filter="jQuery">jQuery</button>
+                <button class="filter-btn" data-filter="XML">XML</button>
+                <button class="filter-btn" data-filter="favorites">
+                  <i class="bi bi-star-fill text-warning me-1"></i> Favoriler
+                </button>
+              </div>
+            </div>
+
+            <!-- Konular Izgarası -->
+            <div class="topics-grid" id="topics-grid">
+              <!-- JS dinamik dolduracak -->
+            </div>
+          </div>
+
+          <!-- Konu Detay Görünümü -->
+          <div class="topic-detail-view" id="topic-detail-view">
+            <div class="topic-detail-header">
+              <button class="back-btn" id="btn-back-to-list">
+                <i class="bi bi-arrow-left"></i> Konu Listesine Dön
+              </button>
+              <div class="topic-detail-actions">
+                <button class="action-btn favorite-btn-detail" id="btn-toggle-favorite-detail" style="border: 1px solid var(--border-color); background: var(--bg-secondary); border-radius: 10px; padding: 10px 15px;">
+                  <i class="bi bi-star"></i>
+                </button>
+                <button class="action-btn btn-complete" id="btn-toggle-complete">
+                  <i class="bi bi-check-circle"></i> <span>Tamamlandı Olarak İşaretle</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="topic-detail-body">
+              <!-- Sol Panel: Anlatım -->
+              <div class="glass-panel topic-content-panel">
+                <span class="cat-tag align-self-start" id="detail-category">JavaScript</span>
+                <h2 class="fw-bold" id="detail-title">Değişkenler</h2>
+                <div class="topic-summary" id="detail-summary">
+                  Konu özeti buraya gelecek.
+                </div>
+                <h4 class="fw-bold mt-3">Önemli Noktalar</h4>
+                <ul class="topic-points-list" id="detail-points">
+                  <!-- Maddeler dinamik -->
+                </ul>
+                <div class="topic-note-box mt-3" id="detail-notes-box">
+                  <h5><i class="bi bi-info-circle-fill"></i> Önemli Notlar</h5>
+                  <p class="mb-0" id="detail-notes">Önemli notlar buraya gelecek.</p>
+                </div>
+              </div>
+
+              <!-- Sağ Panel: Kod Örneği -->
+              <div class="glass-panel topic-code-panel">
+                <div class="code-editor-header">
+                  <div class="editor-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <span class="text-muted small" id="detail-code-lang">JavaScript</span>
+                </div>
+                <div class="code-block-wrapper">
+                  <pre><code class="language-javascript" id="detail-code"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SAYFA 3: TESTLER
+             ========================================== -->
+        <div id="testler" class="page-container">
+          
+          <!-- Test Kurulum Ekranı -->
+          <div class="glass-panel quiz-setup-card" id="quiz-setup-view">
+            <i class="bi bi-journal-check"></i>
+            <h2 class="fw-bold">Karma Değerlendirme Testi</h2>
+            <p class="text-muted px-4">
+              Bu test, platformdaki tüm konulardan seçilmiş karışık çoktan seçmeli ve doğru-yanlış sorulardan oluşur. Soru dağılımı:
+            </p>
+            <div class="d-flex gap-3 mb-2 flex-wrap justify-content-center">
+              <span class="cat-tag cat-js">JavaScript %40 (8 Soru)</span>
+              <span class="cat-tag cat-bs">Bootstrap %20 (4 Soru)</span>
+              <span class="cat-tag cat-jq">jQuery %20 (4 Soru)</span>
+              <span class="cat-tag cat-xml">XML %20 (4 Soru)</span>
+            </div>
+            <p class="text-muted small">
+              Her testte farklı bir soru kombinasyonu üretilir. Cevap verdiğinizde doğru şık ve açıklaması anında gösterilir.
+            </p>
+            <button class="btn-start-quiz" id="btn-start-quiz">Testi Başlat</button>
+          </div>
+
+          <!-- Aktif Test Ekranı -->
+          <div class="quiz-active-view" id="quiz-active-view">
+            <!-- Sol: Soru Paneli -->
+            <div class="glass-panel quiz-main-panel">
+              <div class="quiz-header">
+                <span class="cat-tag" id="quiz-question-category">JavaScript</span>
+                <div class="quiz-timer" id="quiz-timer-display">
+                  <i class="bi bi-clock"></i> <span>00:00</span>
+                </div>
+              </div>
+              
+              <div class="quiz-question-box">
+                <h3 id="quiz-question-text">Soru metni yükleniyor...</h3>
+                
+                <div class="quiz-options-list" id="quiz-options-container">
+                  <!-- Seçenekler dinamik -->
+                </div>
+
+                <!-- Anlık Açıklama Kutusu -->
+                <div class="quiz-explanation-box d-none" id="quiz-explanation-box">
+                  <h5><i class="bi bi-info-circle-fill"></i> Açıklama ve Analiz</h5>
+                  <p class="mb-0" id="quiz-explanation-text">Doğru cevabın açıklaması...</p>
+                </div>
+              </div>
+
+              <div class="quiz-nav-buttons">
+                <button class="quiz-nav-btn" id="btn-quiz-prev"><i class="bi bi-arrow-left"></i> Önceki</button>
+                <button class="quiz-nav-btn" id="btn-quiz-next">Sonraki <i class="bi bi-arrow-right"></i></button>
+                <button class="quiz-nav-btn quiz-finish-btn" id="btn-quiz-finish">Testi Bitir</button>
+              </div>
+            </div>
+
+            <!-- Sağ: Soru Tablosu -->
+            <div class="glass-panel quiz-sidebar-panel">
+              <div class="quiz-progress-text d-flex justify-content-between">
+                <span>İlerleme</span>
+                <span id="quiz-progress-percent">0%</span>
+              </div>
+              <div class="progress-bar-wrap mb-3">
+                <div class="progress-bar-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+              </div>
+
+              <div class="quiz-question-grid" id="quiz-question-grid">
+                <!-- Soru düğmeleri 1-20 arası dinamik oluşturulacak -->
+              </div>
+
+              <div class="mt-3 small text-muted">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span style="width: 12px; height: 12px; border-radius: 3px; display: inline-block; background-color: var(--accent-green);"></span>
+                  <span>Doğru Cevaplanan</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span style="width: 12px; height: 12px; border-radius: 3px; display: inline-block; background-color: var(--accent-red);"></span>
+                  <span>Yanlış Cevaplanan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test Sonuç Ekranı -->
+          <div class="glass-panel quiz-result-view" id="quiz-result-view">
+            <div class="result-header">
+              <h2 class="fw-bold">Test Sonuçları</h2>
+              <p class="text-muted">Test başarıyla tamamlandı. Performans detayları aşağıdadır.</p>
+              
+              <div class="result-score-circle">
+                <h2 id="result-score-text">85</h2>
+                <span>Puan</span>
+              </div>
+            </div>
+
+            <div class="result-stats-table">
+              <div class="result-stat-box">
+                <h4 class="text-success" id="result-stat-correct">0</h4>
+                <p>Doğru</p>
+              </div>
+              <div class="result-stat-box">
+                <h4 class="text-danger" id="result-stat-incorrect">0</h4>
+                <p>Yanlış</p>
+              </div>
+              <div class="result-stat-box">
+                <h4 class="text-warning" id="result-stat-unanswered">0</h4>
+                <p>Boş</p>
+              </div>
+              <div class="result-stat-box">
+                <h4 class="text-primary" id="result-stat-time">00:00</h4>
+                <p>Süre</p>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn-start-quiz" id="btn-quiz-retake">Yeniden Çöz</button>
+              <button class="quiz-nav-btn py-3 px-4" id="btn-quiz-go-dashboard">Paneli Görüntüle</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==========================================
+             SAYFA 4: BAŞARILAR VE ROZETLER
+             ========================================== -->
+        <div id="basarilar" class="page-container">
+          <div class="badges-grid" id="badges-grid-container">
+            <!-- Rozetler dinamik eklenecek -->
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==========================================
+       ROZET KAZANMA BİLDİRİMİ (TOAST ALERT)
+       ========================================== -->
+  <div class="glass-panel toast-badge-notification" id="badge-toast">
+    <i class="bi bi-award-fill crown-icon"></i>
+    <div class="toast-badge-content">
+      <p class="mb-0 text-warning fw-bold small uppercase">Yeni Rozet Kazanıldı!</p>
+      <h4 class="fw-bold mb-1" id="toast-badge-title">JS Fatihi</h4>
+      <p class="mb-0" id="toast-badge-desc">Tüm JavaScript konularını tamamladın.</p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       KÜTÜPHANE SCRIPTLERI (CDNs)
+       ========================================== -->
+  <!-- Bootstrap 5 Bundle JS (Popper içerir) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- jQuery 3.7.1 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Chart.js (Dashboard Grafikleri için) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Prism.js (Syntax Highlighting için) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <!-- Prism.js Diller (Javascript, Markup/HTML/XML) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- Uygulama Ana Kodları (Modül olarak) -->
+</body>
+</html>
